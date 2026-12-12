@@ -1,0 +1,41 @@
+.translate-community-controls {
+  display: grid;
+  gap: var(--size-4-1);
+  padding: var(--size-4-2) var(--size-4-3);
+  font-size: var(--font-ui-small);
+}
+
+.translate-community-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size-4-1);
+}
+
+.translate-community-actions button {
+  font-size: inherit;
+  padding-inline: var(--size-4-2);
+}
+
+.translate-community-status {
+  color: var(--text-muted);
+}
+
+.translate-community-status:empty {
+  display: none;
+}
+
+.translate-community-translation {
+  display: block;
+  margin-block: var(--size-4-1) var(--size-4-2);
+  padding-inline-start: var(--size-4-2);
+  border-inline-start: 2px solid var(--interactive-accent);
+  font-size: var(--font-ui-small);
+  line-height: var(--line-height-normal);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.translate-community-translation[hidden] {
+  display: none;
+}

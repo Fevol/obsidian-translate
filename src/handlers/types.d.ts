@@ -42,6 +42,10 @@ interface ServiceSettings {
  * @remark Defines additional options that can be used by the translation services, if supported
  */
 interface ServiceOptions {
+	/** Keep a manual catalog operation to one provider request, without splitting or pivoting. */
+	single_request?: boolean;
+	signal?: AbortSignal;
+
 	/**
 	 * Apply glossary to the translation
 	 */

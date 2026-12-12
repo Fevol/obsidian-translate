@@ -118,7 +118,7 @@ export class AzureTranslator extends DummyTranslate {
 			from: from === "auto" ? "" : from,
 			to: to,
 			textType: "plain",
-			allowFallback: "true",
+			allowFallback: options.single_request ? "false" : "true",
 			profanityAction: "NoAction",
 		};
 

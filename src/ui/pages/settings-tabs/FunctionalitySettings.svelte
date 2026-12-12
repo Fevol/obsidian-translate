@@ -35,6 +35,20 @@
 </script>
 
 <SettingItem
+  name="コミュニティプラグイン閲覧画面の翻訳"
+  type="toggle"
+  description="一覧の説明と詳細の README を、ボタン操作で英語から日本語に翻訳します。"
+>
+  <Toggle
+    slot="control"
+    value={$settings.community_browser_translation}
+    onChange={(value) => {
+      $settings.community_browser_translation = value;
+    }}
+  />
+</SettingItem>
+
+<SettingItem
   name="Apply glossary"
   type="toggle"
   description="Translate sentences using provided glossary terms"

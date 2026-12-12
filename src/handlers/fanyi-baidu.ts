@@ -159,6 +159,7 @@ export class FanyiBaidu extends DummyTranslate {
 		options: ServiceOptions = {},
 	): Promise<TranslationResult> {
 		const signature = await this.sign_message(text);
+		options.signal?.throwIfAborted();
 		const payload = {
 			q: text,
 			from: from,

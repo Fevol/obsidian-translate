@@ -101,6 +101,7 @@ export class YandexTranslate extends DummyTranslate {
 			url: `https://translate.api.cloud.yandex.net/translate/v2/translate`,
 			body: JSON.stringify({
 				texts: [text],
+				sourceLanguageCode: options.single_request && from !== "auto" ? from : undefined,
 				targetLanguageCode: to,
 			}),
 			headers: {

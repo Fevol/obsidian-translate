@@ -17,7 +17,7 @@
         "release-rc": "bun run scripts/release/bump-version.ts --rc",
         "test:upstream:live": "jest --verbose",
         "test:upstream:live-coverage": "jest --coverage",
-        "test:offline": "node --test tests/offline/openai-translator.test.cjs",
+        "test:offline": "node --test tests/offline/openai-translator.test.cjs tests/offline/community-browser.test.cjs",
         "prepare:inline-worker": "tsc --project node_modules/esbuild-plugin-inline-worker/tsconfig.json --declaration --typeRoots node_modules/@types"
     },
     "keywords": [],

@@ -1,7 +1,7 @@
 # Translate の個人用 OpenAI 対応版
 
 このフォルダーには Obsidian Translate の差替え用ファイルを収めています。
-ソースは [kokagegegegege/obsidian-translate](https://github.com/kokagegegegege/obsidian-translate/tree/codex/openai-economy-windows)、
+ソースは [kokagegegegege/obsidian-translate](https://github.com/kokagegegegege/obsidian-translate/tree/codex/community-browser-ja)、
 元のプラグインは [Fevol/obsidian-translate](https://github.com/Fevol/obsidian-translate) です。
 元の MIT ライセンスと著作権表示は同梱の `LICENSE` に保持しています。
 
@@ -17,5 +17,6 @@
 API キー入力や接続試験は、API クレジットの付与・残高・期限と既存の課金経路を確認した後に行います。
 このコードだけで追加課金がゼロになるとは保証できません。
 
-導入・復元・課金確認の詳細は、ソースの [運用説明](https://github.com/kokagegegegege/obsidian-translate/blob/codex/openai-economy-windows/docs/LOCAL_OPENAI_JA.md) を参照してください。
-Windows の Obsidian `1.15.1` で、GPT-6 Luna への接続確認と公開例文の英日翻訳に成功しています。
+導入・復元・課金確認の詳細は、ソースの [運用説明](https://github.com/kokagegegegege/obsidian-translate/blob/codex/community-browser-ja/docs/LOCAL_OPENAI_JA.md) を参照してください。
+
+コミュニティプラグインの閲覧画面では、表示中の一覧の説明、詳細の短い説明と README を英日翻訳できます。Windows の Obsidian `1.15.1` の通常画面と別ウィンドウで、モックを使用して動作を確認しました。 [閲覧画面の操作と制限](https://github.com/kokagegegegege/obsidian-translate/blob/codex/community-browser-ja/docs/COMMUNITY_BROWSER_JA.md)

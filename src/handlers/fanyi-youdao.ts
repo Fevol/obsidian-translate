@@ -141,6 +141,7 @@ export class FanyiYoudao extends DummyTranslate {
 		options: ServiceOptions = {},
 	): Promise<TranslationResult> {
 		const signed_message = await this.sign_message(text);
+		options.signal?.throwIfAborted();
 		const response = await requestUrl({
 			throw: false,
 			url: `https://openapi.youdao.com/api?` +

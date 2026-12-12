@@ -194,7 +194,7 @@ export class FanyiQq extends DummyTranslate {
 		};
 	}
 
-	async attempt_translation(sourceText: string, source: string, target: string): Promise<RequestUrlResponse> {
+	async attempt_translation(sourceText: string, source: string, target: string, signal?: AbortSignal): Promise<RequestUrlResponse> {
 		// const attempt_translation: (sourceText: string, target: string) => Promise<RequestUrlResponse> = async (sourceText: string, target: string) => {
 		const payload = {
 			Action: "TextTranslate",
@@ -206,6 +206,7 @@ export class FanyiQq extends DummyTranslate {
 			ProjectId: this.#app_id!,
 		};
 		const signature = await this.sign_message(payload);
+		signal?.throwIfAborted();
 
 		return requestUrl({
 			throw: false,
@@ -227,12 +228,12 @@ export class FanyiQq extends DummyTranslate {
 		to: string,
 		options: ServiceOptions = {},
 	): Promise<TranslationResult> {
-		let response = await this.attempt_translation(text, from, to);
+		let response = await this.attempt_translation(text, from, to, options.signal);
 
 		// Data = {"Response": {"TargetText":"Hello", "Source":"en", "Target":"zh", "RequestId": "..." } }
 		let data: FanyiQQTranslationResult = response.json;
 		if (response.status !== 200 || data.Response.Error) {
-			if (data.Response.Error!.Code === "UnsupportedOperation.UnsupportedSourceLanguage") {
+			if (!options.single_request && data.Response.Error?.Code === "UnsupportedOperation.UnsupportedSourceLanguage") {
 				// TODO: Warn user of doubled character usage due to indirect translation via pivoting
 				// Use English as the pivot language (as QQ does not support translation between all language pairs)
 				response = await this.attempt_translation(text, from, "en");
@@ -258,7 +259,7 @@ export class FanyiQq extends DummyTranslate {
 			} else {
 				return {
 					status_code: response.status !== 200 ? response.status : 400,
-					message: data.Response.Error!.Message,
+					message: data.Response.Error?.Message,
 				};
 			}
 		}

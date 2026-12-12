@@ -32,6 +32,8 @@ export interface TranslatorPluginSettings {
 	 * Version of the settings file
 	 */
 	version: string;
+	/** Show the translation controls in Obsidian's community plugin catalog. */
+	community_browser_translation: boolean;
 
 	/**
 	 * How API keys are stored on the device

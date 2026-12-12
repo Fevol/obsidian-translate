@@ -769,6 +769,7 @@ export const DEFAULT_SETTINGS: TranslatorPluginSettings = {
 	display_language: "display",
 	filter_mode: "0",
 	translation_service: "dummy",
+	community_browser_translation: true,
 	security_setting: "none",
 	switch_button_action: "switch-both",
 	translation_command_action: "replace",
