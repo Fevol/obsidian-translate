@@ -2,6 +2,8 @@
 
 このブランチには、Obsidian のコミュニティプラグイン一覧と詳細の説明・README を英語から日本語へ翻訳する機能があります。 [操作と制限](docs/COMMUNITY_BROWSER_JA.md)
 
+導入済みプラグインの設定画面やコマンドは、独立した **Plugin Locales JA** と保管庫内の JSON 辞書で日本語表示できます。 [ローカル辞書の導入と編集](docs/PLUGIN_LOCALES_JA.md)
+
 <p align="center">
 	<img src="images/obsidian-translate-logo-text.png" width="400">
 </p>

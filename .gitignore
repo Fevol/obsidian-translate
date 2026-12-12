@@ -13,6 +13,7 @@ main.js
 styles.css
 !dist/translate/main.js
 !dist/translate/styles.css
+!dist/translate-plugin-locales/main.js
 
 # Never commit Obsidian runtime data, credentials, local logs or backups.
 data.json

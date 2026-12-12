@@ -7,6 +7,7 @@
         "dev": "bun esbuild.config.mjs",
         "build": "bun run prepare:inline-worker && bun run tsc -noEmit -skipLibCheck && bun scripts/build/esbuild.config.ts production",
         "build:dev": "bun run prepare:inline-worker && bun run tsc -noEmit -skipLibCheck && bun scripts/build/esbuild.config.ts development",
+        "build:plugin-locales": "tsc -noEmit -skipLibCheck && node scripts/build/plugin-locales.mjs",
         "version": "bun version-bump.mjs && git add manifest.json versions.json",
         "lint": "bun eslint src/",
         "format": "bun dprint fmt",
@@ -17,7 +18,7 @@
         "release-rc": "bun run scripts/release/bump-version.ts --rc",
         "test:upstream:live": "jest --verbose",
         "test:upstream:live-coverage": "jest --coverage",
-        "test:offline": "node --test tests/offline/openai-translator.test.cjs tests/offline/community-browser.test.cjs",
+        "test:offline": "node --test tests/offline/openai-translator.test.cjs tests/offline/community-browser.test.cjs tests/offline/plugin-locales.test.cjs",
         "prepare:inline-worker": "tsc --project node_modules/esbuild-plugin-inline-worker/tsconfig.json --declaration --typeRoots node_modules/@types"
     },
     "keywords": [],
