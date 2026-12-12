@@ -44,6 +44,7 @@ import { DummyTranslate } from "./handlers";
 import { nested_object_assign, rateLimit } from "./util";
 
 import { detect_selection, translate_selection } from "./helpers";
+import { registerCommunityBrowserTranslation } from "./community-browser/integration";
 
 export default class TranslatorPlugin extends Plugin {
 	/**
@@ -225,6 +226,7 @@ export default class TranslatorPlugin extends Plugin {
 				plugin: this,
 			},
 		});
+		registerCommunityBrowserTranslation(this);
 
 		this.uninstall = around(this.app.plugins, {
 			uninstallPlugin: (oldMethod) => {

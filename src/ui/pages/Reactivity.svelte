@@ -244,7 +244,9 @@
         $settings.service_settings[service] =
           DEFAULT_SETTINGS.service_settings[service];
 
-      const service_settings = $settings.service_settings[service];
+      // Resolve credentials on a runtime copy. Assigning a decrypted or session
+      // key to the shared settings object would write it back to data.json.
+      const service_settings = { ...$settings.service_settings[service] };
       if (
         $settings.security_setting !== "none" &&
         SERVICES_INFO[service].requires_api_key

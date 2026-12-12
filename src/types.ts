@@ -32,6 +32,8 @@ export interface TranslatorPluginSettings {
 	 * Version of the settings file
 	 */
 	version: string;
+	/** Show the translation controls in Obsidian's community plugin catalog. */
+	community_browser_translation: boolean;
 
 	/**
 	 * How API keys are stored on the device
@@ -251,6 +253,9 @@ export interface APIServiceSettings extends ServiceOptions {
 	 * <b>Used by:</b> Lingva Translate, Libre Translate, DeepL
 	 */
 	host?: string | null;
+
+	/** Model used by OpenAI Translator. */
+	model?: string;
 
 	/**
 	 * Whether the user has access to the premium tier of the service

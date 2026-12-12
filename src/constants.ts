@@ -6,6 +6,9 @@ import type {
 	TranslatorPluginSettings,
 } from "./types";
 
+/** Default for the local OpenAI compatibility patch; existing selections are retained. */
+export const DEFAULT_OPENAI_MODEL = "gpt-6-luna";
+
 export const BERGAMOT_REPOSITORY = "https://raw.githubusercontent.com/mozilla/firefox-translations-models/main";
 export const BERGAMOT_LFS_REPOSITORY = "https://github.com/mozilla/firefox-translations-models.git/info/lfs/objects/batch";
 /**
@@ -766,6 +769,7 @@ export const DEFAULT_SETTINGS: TranslatorPluginSettings = {
 	display_language: "display",
 	filter_mode: "0",
 	translation_service: "dummy",
+	community_browser_translation: true,
 	security_setting: "none",
 	switch_button_action: "switch-both",
 	translation_command_action: "replace",
@@ -2396,6 +2400,7 @@ export const DEFAULT_SETTINGS: TranslatorPluginSettings = {
 			selected_languages: [],
 			api_key: "",
 			host: "api.openai.com",
+			model: DEFAULT_OPENAI_MODEL,
 			auto_translate: false,
 			auto_translate_interval: 500,
 			validated: null,
@@ -2673,6 +2678,7 @@ export const SERVICES_INFO: {
 			{ text: "custom domain", value: "https://YOURDOMAINHERE.com" },
 		],
 		model_options: [
+			{ text: "GPT-6 Luna (economy, no reasoning)", value: DEFAULT_OPENAI_MODEL },
 			{ text: "GPT 3.5", value: "gpt-3.5-turbo" },
 			{ text: "GPT 3.5 (16K context)", value: "gpt-3.5-turbo-16k" },
 			{ text: "GPT 4", value: "gpt-4" },

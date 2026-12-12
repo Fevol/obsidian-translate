@@ -1,1 +1,9 @@
 main.js linguist-vendored
+
+# Preserve exact install-bundle bytes across Windows and Unix checkouts.
+dist/translate/* -text
+dist/translate-plugin-locales/* -text
+# Review the source changes; these files are reproducible compiled outputs.
+dist/translate/main.js -diff linguist-generated=true
+dist/translate/styles.css -diff linguist-generated=true
+dist/translate-plugin-locales/main.js -diff linguist-generated=true

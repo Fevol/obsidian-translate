@@ -1,0 +1,9 @@
+{
+  "id": "translate-plugin-locales",
+  "name": "Plugin Locales JA",
+  "version": "0.1.0",
+  "minAppVersion": "1.15.1",
+  "description": "保管庫内の辞書でコミュニティプラグインの画面を日本語表示します。",
+  "author": "Translate fork contributors",
+  "isDesktopOnly": true
+}

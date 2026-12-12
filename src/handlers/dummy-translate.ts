@@ -196,6 +196,7 @@ export class DummyTranslate {
 	 * @returns Object containing translated text, detected language, detection confidence, status code, and message
 	 */
 	async translate(text: string, from: string, to: string, options: ServiceOptions = {}): Promise<TranslationResult> {
+		if (options.signal?.aborted) return { status_code: 499 };
 		if (!this.valid) {
 			if (this.id === "bergamot")
 				return { status_code: 400, message: "Bergamot is not installed" };
@@ -213,6 +214,9 @@ export class DummyTranslate {
 			return { status_code: 400, message: `Target language "${t(to)}" is not supported` };
 		if (!from)
 			from = "auto";
+		if (options.single_request && new TextEncoder().encode(text).byteLength > this.byte_limit) {
+			return { status_code: 413, message: "Input exceeds the service's byte limit" };
+		}
 
 		let output: TranslationResult;
 		try {
@@ -273,8 +277,9 @@ export class DummyTranslate {
 			options = { ...options, ...this.options };
 
 			// Worst-case assumption about the length of the encoded text, avoid encoding the string if it's not necessary
-			if (text.length * 4 < this.byte_limit) {
+			if (options.single_request || text.length * 4 < this.byte_limit) {
 				output = await this.service_translate(text, from, to, options);
+				if (options.signal?.aborted) return { status_code: 499 };
 				if (output.status_code !== 200)
 					return this.detected_error("Translation failed", output);
 				if (detecting_language && temp_detected_language)
@@ -311,6 +316,7 @@ export class DummyTranslate {
 			this.success();
 			return output;
 		} catch (error: unknown) {
+			if (options.signal?.aborted) return { status_code: 499 };
 			const message = error instanceof Error ? error.message : error as string;
 			return this.detected_error("Translation failed", { message, status_code: 400 });
 		}

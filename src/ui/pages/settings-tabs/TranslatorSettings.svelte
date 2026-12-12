@@ -627,9 +627,8 @@
         plugin.reactivity.setAPIKey(service, $settings.security_setting, value);
         invalidateService();
       }}
-      type="text"
+      type={service === "openai_translator" ? "password" : "text"}
     />
-    <!--class="obfuscate-text"-->
   </SettingItem>
 
   {#if info.requires_app_id}
