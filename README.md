@@ -1,3 +1,5 @@
+> **OpenAI 対応の公開フォーク** — 作業先は [kokagegegegege/obsidian-translate](https://github.com/kokagegegegege/obsidian-translate) です。公式 Translate 1.4.9 を基にし、公式リポジトリは更新の取得・比較専用とします。[日本語の運用説明](docs/LOCAL_OPENAI_JA.md) ／ [Codex 用の作業プロンプト](docs/CODEX_TASK_JA.md) ／ [導入用ファイル](dist/translate/)。以下は元の公式 README を保持したものです。
+
 <p align="center">
 	<img src="images/obsidian-translate-logo-text.png" width="400">
 </p>
