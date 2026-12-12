@@ -1,6 +1,6 @@
 import builtins from "builtin-modules";
 import esbuild from "esbuild";
-import inlineWorkerPlugin from "esbuild-plugin-inline-worker";
+import { inlineWorkerPlugin } from "esbuild-plugin-inline-worker";
 import { sassPlugin } from "esbuild-sass-plugin";
 import esbuildSvelte from "esbuild-svelte";
 import process from "process";
@@ -66,9 +66,8 @@ esbuild.build({
 			},
 		}),
 		inlineWorkerPlugin({
-			// @ts-expect-error (Older config of inlineWorkerPlugin)
 			workerName: "Translate Bergamot Worker",
-			external: ["obsidian"],
+			buildOptions: { external: ["obsidian"] },
 		}),
 	],
 }).catch(() => process.exit(1));

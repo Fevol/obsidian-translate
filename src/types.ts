@@ -252,6 +252,9 @@ export interface APIServiceSettings extends ServiceOptions {
 	 */
 	host?: string | null;
 
+	/** Model used by OpenAI Translator. */
+	model?: string;
+
 	/**
 	 * Whether the user has access to the premium tier of the service
 	 */

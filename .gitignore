@@ -8,10 +8,22 @@
 # npm
 node_modules
 
-# Don't include the compiled main.js file in the repo.
-# They should be uploaded to GitHub releases instead.
+# Keep root build outputs local. The reviewed install bundle is versioned below.
 main.js
 styles.css
+!dist/translate/main.js
+!dist/translate/styles.css
+
+# Never commit Obsidian runtime data, credentials, local logs or backups.
+data.json
+correct-data.json
+.env
+.env.*
+!.env.example
+.obsidian/
+*.log
+backups/
+.local/
 
 # Exclude sourcemaps
 *.map
