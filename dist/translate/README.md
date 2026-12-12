@@ -18,4 +18,4 @@ API キー入力や接続試験は、API クレジットの付与・残高・期
 このコードだけで追加課金がゼロになるとは保証できません。
 
 導入・復元・課金確認の詳細は、ソースの [運用説明](https://github.com/kokagegegegege/obsidian-translate/blob/codex/openai-economy-windows/docs/LOCAL_OPENAI_JA.md) を参照してください。
-Windows の Obsidian `1.15.1` で、設定画面と翻訳パネルの表示を確認しています。本番 API 接続と翻訳品質は未検証です。
+Windows の Obsidian `1.15.1` で、GPT-6 Luna への接続確認と公開例文の英日翻訳に成功しています。
