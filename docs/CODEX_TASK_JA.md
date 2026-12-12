@@ -117,7 +117,7 @@ Join-Path $env:USERPROFILE 'Documents\Obsidian Vault\.obsidian\plugins\translate
 
 1. 既存 OpenAI の自動翻訳を OFF にし、Translate を無効化して Obsidian を終了する。
 2. 既存プラグインを、Git 管理・公開・共有の対象外である端末内へバックアップする。認証情報を含む可能性がある `data.json` を公開しない。
-3. `dist/translate/` の実行ファイル3点を実際のプラグインフォルダーへコピーする。既存 `data.json` や翻訳モデルを配布物で上書きしない。
+3. `dist/translate/` の実行ファイル3点を照合し、異なるファイルを実際のプラグインフォルダーへコピーする。既存 `data.json` や翻訳モデルを配布物で上書きしない。
 4. Obsidian を起動して Translate を有効化し、モデル選択肢・ホスト・自動翻訳 OFF を確認する。manifest の `1.4.9` だけでは公式版との違いを判別できないため、コピーしたファイルとコミットを照合する。
 5. 前述の課金条件を満たした場合だけ、キーを安全に登録して次の試験へ進む。
 
